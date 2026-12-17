@@ -20,7 +20,7 @@ npx skills add ./calicat-agent-skills --list
 npx skills add ./calicat-agent-skills --skill calicat-cli-operator
 ```
 
-仓库发布到 GitHub 后，从 GitHub 安装：
+从 GitHub 安装或更新 Skill：
 
 ```bash
 npx skills add calicatcn/calicat-agent-skills --skill calicat-cli-operator
@@ -41,6 +41,8 @@ npx skills add calicatcn/calicat-agent-skills --skill calicat-cli-operator -g -a
 ## 当前可用 Skill
 
 ### `calicat-cli-operator`
+
+使用 CLI 0.2.0 及以上版本定位当前画布和选区，读取图层与截图，生成页面、修改图层、设置交互和管理设计变量。写入后核对保存状态并读回结果。
 
 这个 Skill 用来指导 AI 通过本地 Calicat CLI 完成以下任务：
 

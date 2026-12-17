@@ -4,7 +4,7 @@ Read this file only when the task depends on local CLI availability, version, in
 
 ## Version Check
 
-Check current CLI version:
+Dedicated MCP 2.0 design commands require Calicat CLI 0.2.0 or later. Check the executable on PATH.
 
 ```bash
 calicat -V
@@ -18,7 +18,7 @@ calicat update --check
 
 Interpretation:
 
-- if `hasUpdate` is `false`, continue with the current CLI
+- check that `releaseBaseUrl` matches the intended channel and confirm the installed version meets the task requirements
 - if `hasUpdate` is `true`, prefer updating before debugging strange CLI behavior
 
 ## Update
@@ -29,7 +29,7 @@ Preferred update command:
 calicat update
 ```
 
-This uses the official installer path behind the scenes.
+On Windows wait for the separate installer window to finish. Reopen the shell if needed, run `calicat --version` and verify `calicat --help` includes `get-editor-state` and `read-layers`. If an older executable still runs, inspect `type -a calicat` or `Get-Command calicat -All`. Installing the agent Skill and upgrading the CLI are separate operations.
 
 The CLI may also print a reminder during common commands like:
 
@@ -89,8 +89,6 @@ calicat logout
 
 If `calicat` exists but behaves unexpectedly:
 
-1. check `calicat -V`
-2. run `calicat update --check`
-3. if a newer version exists, update first
-4. run `calicat status`
-5. if auth is stale, run `calicat logout` then `calicat login`
+- Check the version and path, then run `calicat update --check`.
+- Confirm the active endpoint with `calicat status`. Check `CALICAT_MCP_BASE_URL` and OAuth overrides before changing accounts. Use `calicat login` for an expired session. A permission denial calls for checking file access.
+- Check `calicat tools-list` against the requested operation. A successful handshake alone does not establish access to a file.

@@ -20,7 +20,7 @@ Install from a local path while developing:
 npx skills add ./calicat-agent-skills --skill calicat-cli-operator
 ```
 
-Install from GitHub after the repository is published:
+Install or refresh the Skill from GitHub:
 
 ```bash
 npx skills add calicatcn/calicat-agent-skills --skill calicat-cli-operator
@@ -41,6 +41,8 @@ npx skills add calicatcn/calicat-agent-skills --skill calicat-cli-operator -g -a
 ## Available Skills
 
 ### `calicat-cli-operator`
+
+With CLI 0.2.0 or later, inspect the active canvas, selection, layers and screenshots. Generate pages, edit layers, configure interactions and manage design tokens. Confirm saves and read back changes.
 
 Use the local Calicat CLI to:
 
