@@ -39,7 +39,7 @@ calicat read-design-screenshots --file-id 123 --canvas-id 456 --args '{"layer_id
 
 - For the current selection use `scope=selection`. For a known layer read it directly. For wider reviews start with a summary and drill down using `scope=children` and `parent_id`. Check pagination and warnings. A failed or truncated read cannot establish absence.
 - For design-to-code work, inspect one page or component at a time. Redirect large JSON to a private temporary file outside version control and filter by node before reading. Split oversized trees by subtree, reduce depth or fields and report missing coverage. Derive styles, text and behavior from actual data. Check screenshots for visual fidelity. Use a fresh output directory for each capture.
-- When only legacy read tools are advertised, use `tools-call` with their live schemas. Locate canvases with `get_canvas_list`, pages with `get_design_page_list`, outlines with `get_meta_data` and full styles with `get_design_data` for a known `selected_layer_id`. Never use legacy tools to bypass a failed modern call, access checks or write requirements.
+- The older read tools (`get_canvas_list`, `get_design_page_list`, `get_meta_data`, `get_design_data`, `get_interaction_design_data`, `get_screenshots`) are retired. A call to one returns an error naming the replacement. Never work around a failed call, access checks or write requirements.
 
 ## Change designs and verify results
 
